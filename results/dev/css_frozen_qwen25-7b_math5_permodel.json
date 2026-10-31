@@ -1,0 +1,57 @@
+{
+ "Simple Confidence": {
+  "t": 0.1,
+  "param": null
+ },
+ "Feng (2025)": {
+  "t": 0.0,
+  "param": 0.0
+ },
+ "SelfCheckGPT (Manakul et al. 2023)": {
+  "t": 0.15000000000000002,
+  "param": null
+ },
+ "P(TRUE) alone (baseline)": {
+  "t": 2.8539543233998947,
+  "param": null
+ },
+ "Regeneration agreement (baseline)": {
+  "t": 0.0,
+  "param": null
+ },
+ "**R-CSA (ours)**": {
+  "t": 2.9319269258715086,
+  "param": [
+   1.0,
+   0.5,
+   1.0,
+   8.0
+  ]
+ },
+ "Ablation: CSS without the counterfactual question test": {
+  "t": 2.3946892967139446,
+  "param": [
+   1.0,
+   0.5,
+   0.5,
+   0.0
+  ]
+ },
+ "Ablation: CSS without regeneration agreement": {
+  "t": 3.256202490507531,
+  "param": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ "Ablation: css.py v2 score (lettered judge, short steps)": {
+  "t": -11.666614186186774,
+  "param": [
+   "raw",
+   "prob",
+   2.0,
+   0.5
+  ]
+ }
+}

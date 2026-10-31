@@ -35,7 +35,7 @@ class Fake:
             return json.dumps({k: m[k] for k in keys})
         raise AssertionError('unexpected prompt: ' + user[:80])
 
-    def ask_logprobs(self, system, user, top=20, max_tokens=1):
+    def ask_logprobs(self, system, user, top=20, max_tokens=1, temperature=0.0):
         p = 0.2 if ('6 + 5 = 11' in user.split('Step:')[-1]) else 0.6
         return None, [('TRUE', math.log(p)), ('FALSE', math.log(1 - p))]
 

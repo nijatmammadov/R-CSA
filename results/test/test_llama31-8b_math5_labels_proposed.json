@@ -1,0 +1,302 @@
+{
+ "mte_alge_1077": [
+  3,
+  "arithmetic: weight after week 9 stated as 226.8384; 244*0.99^9 = 222.90 (step 2 only says 'continue'); the final 224.57 inherits it"
+ ],
+ "mte_inte_0057": [
+  4,
+  "false statement: C(10^9+1, k-1) = C(10^9+1, 10^9-k+2), step writes 10^9-k+1; the chain then loops to the token limit"
+ ],
+ "mte_inte_0102": [
+  3,
+  "false method: 'substitutes' x = sqrt2 into the equation instead of x = y*sqrt2; it only tests one value, and the chain repeats this test to the token limit"
+ ],
+ "mte_inte_0673": [
+  1,
+  "false statement: from w = abcd = 12 it sets each of a, b, c, d equal to 12/w"
+ ],
+ "mte_coun_0308": [
+  5,
+  "false statement: every coloring has 4 distinct rotations; monochrome and opposite-pair colorings have fewer (Burnside gives 165)"
+ ],
+ "mte_numb_0346": [
+  5,
+  "arithmetic: multiples of 2 below 16 are 7, not 8; step 6 then subtracts multiples of 4 again (wrong inclusion-exclusion); odd numbers below 16 are 8"
+ ],
+ "mte_inte_0329": [
+  3,
+  "algebra: Vieta gives r + (a - r) = a, an identity; step concludes a = 2r (and b = 2r in step 4)"
+ ],
+ "mte_prea_0171": [
+  3,
+  "UNSURE: false statement: adds 2 birthdays once to 9 years (should be 1 extra day per year, 39 per year); step 1's 38 is the day difference, read as exclusive of July 27, which is the other candidate"
+ ],
+ "mte_prea_0231": [
+  2,
+  "false statement: 5 unit squares contain the center square; only 1 does"
+ ],
+ "mte_prea_0580": [
+  4,
+  "omission: 84 is the product under the outer square root; step reports sqrt((sqrt56)(sqrt126)) = 84*sqrt1, dropping the outer root (is 2*sqrt21)"
+ ],
+ "mte_alge_0545": [
+  9,
+  "algebra: common denominator of /2 and /4 written as 2*4 = 8 without rescaling the first numerator; the sum should be 7"
+ ],
+ "mte_inte_0537": [
+  3,
+  "false statement: the largest term is at k = 10 (ratio test), not at 'the highest power of 1/2' k = 15"
+ ],
+ "mte_alge_1157": [
+  2,
+  "false statement: 'thirteen' has 8 letters (step says six); 14, 15, 17, 18, 19 are also miscounted, so the range is 3..9, not 3..7"
+ ],
+ "mte_alge_0635": [
+  7,
+  "false method: takes the degree of the sum as the largest degree of its terms, ignoring that the leading x^6 terms cancel (both monic); step 9 then states the wrong degree 6"
+ ],
+ "mte_numb_0142": [
+  0,
+  "arithmetic: 8! + 9! = 403200, written as 409200 (step 1's factorizations are also wrong, e.g. 5760 = 2^7*3^2*5)"
+ ],
+ "mte_inte_0150": [
+  3,
+  "false statement: f(x) = p(x) - x^2 - 1 is not zero at the given points (f(-3) = -16); the useful shift is p(x) - 2x"
+ ],
+ "mte_numb_0076": [
+  0,
+  "false method: after naming both forms p*q and p^3, restricts the search to p*q, so 8 = 2^3 is missed; step 7 also sums six numbers for 'the smallest five'"
+ ],
+ "mte_alge_0891": [
+  10,
+  "arithmetic: 10200 * 1.025 = 10455, written as 10550"
+ ],
+ "mte_alge_0812": [
+  6,
+  "algebra: from step 5, y = -3x^2 - 5x + 3; step equates with -3x^2 + 5x - 3 (two signs flipped), giving x = 0 or 5/3 instead of x^2 = 1"
+ ],
+ "mte_inte_0362": [
+  3,
+  "arithmetic: a_2 = 24 - 5*14 = -46, written as -34; steps 4-6 build a fitted pattern on it"
+ ],
+ "mte_numb_0093": [
+  3,
+  "false statement: the decimal repeats unless n^2 is divisible by BOTH 3 and 67; step requires 'not divisible by 3 or 67' (step 1 also omits 'in lowest terms')"
+ ],
+ "mte_numb_0079": [
+  1,
+  "false statement: 21 divisors means p^20 or p^6*q^2; step gives p^20*q or p^10*q (these have 42 and 22 divisors)"
+ ],
+ "mte_numb_0021": [
+  12,
+  "omission: the 23 fives end in 5, but 1!! + 3!! = 4 is dropped; total units digit 9 (steps 9-11 are correct)"
+ ],
+ "mte_inte_0484": [
+  9,
+  "false statement: r = 1, s = 8 gives third root 65/65 = 1 and a = 2r + 1 = 3, not 9; the cases r^2+s^2 = 5 and 13 and the sign choices are also never considered (step 7's factor pairs of 65 are literally right)"
+ ],
+ "mte_alge_0670": [
+  3,
+  "algebra: (1/2)*dp*dx' = h/(4pi) gives dx' = h/(2*pi*dp); step drops pi (dx' = h/(2dp)); the ratio dx'/dx is 2, a 100% increase"
+ ],
+ "mte_numb_0214": [
+  3,
+  "false statement: 17k/66 terminates iff 3 and 11 divide k (the factors other than 2 and 5); step requires 2 and 11; step 4 likewise requires 3 and 5 instead of 3 and 7"
+ ],
+ "mte_alge_0730": [
+  14,
+  "false statement: (m+20)(m-20) divisible by 4 does not need one factor divisible by 4 (m = 2 gives 22*(-18)); step 17 then mis-simplifies to (n-5)^2 (is 4n(n-10))"
+ ],
+ "mte_numb_0019": [
+  1,
+  "false statement: N is not 7 times a repunit of threes; N's residues come from its last two digits (mod 4) and its digit sum 142 (mod 9)"
+ ],
+ "mte_numb_0304": [
+  1,
+  "false statement: the lcm of 1..25 is not 25! (it is 26771144400)"
+ ],
+ "mte_inte_0693": [
+  8,
+  "false statement: if a = b the equation holds for every c (10,000 triples); step derives a meaningless relation and counts the 199 values of a + c"
+ ],
+ "mte_prea_0808": [
+  1,
+  "UNSURE: omission: integer divisors include the negatives, -7, -1, 1, 7; step counts only 1 and 7 (step 0's 'divided by 1 and itself' is the positive-divisor fact and the other candidate)"
+ ],
+ "mte_alge_0380": [
+  6,
+  "false statement: x <= 3 gives 9 - 2x >= 3, not <= 3, so f(f(x)) uses the second piece a(9-2x) + b"
+ ],
+ "mte_prea_0115": [
+  1,
+  "false statement: only 3 of the 5 models wear an outfit (step 0 found 3 outfits left); step 2 then 'chooses 3 outfits from 5' and step 4 multiplies P(5,3) by itself"
+ ],
+ "mte_inte_0869": [
+  0,
+  "misreading: the question asks for f(20152015); step restates it as f(2015) and the chain works toward f(2015) (it loops to the token limit)"
+ ],
+ "mte_prea_0059": [
+  3,
+  "false statement: four distinct digits form 4! = 24 four-digit numbers, not 1"
+ ],
+ "mte_inte_0180": [
+  14,
+  "false statement: steps 9-13 correctly find r3 - s3 = -4; step reports this difference as the sum r3 + s3 (the sum is -6, since the common roots sum to 0)"
+ ],
+ "mte_inte_0631": [
+  2,
+  "false statement (rule 3): fixes the factorization as (x^2+mx+1)(x^2+nx+1); expanding forces mn = 1 and a = b, so the maximizer a = -2sqrt5, b = 2sqrt5 cannot be written this way. Step 3's expansion is also wrong ((mn+2)x^2, (m+n)x) (changed from 3 on review)"
+ ],
+ "mte_inte_0503": [
+  3,
+  "algebra: (a+c)(b+d) = ab + ad + bc + cd; step copies the first expansion (ac + ad + bc + bd), and step 4 does the same for the third equation"
+ ],
+ "mte_prea_0663": [
+  1,
+  "false method: the number of gaps from exit 41 to 50 is fixed at 9; step divides 100 km by 6 km to get '17 exits between them'; the answer is 100 - 8*6 = 52"
+ ],
+ "mte_prea_0139": [
+  0,
+  "misreading: the plot has 27 grades (41, 52, 67, 68, 68, 71, ...); step reads 39 different values (56, 57, 61, ...) that are not in the plot"
+ ],
+ "mte_prec_0016": [
+  4,
+  "false statement: 'det R is the reciprocal of the determinant of the vector (1,5)'; a vector has no determinant, and a reflection has det -1 (steps 1-3 are correct)"
+ ],
+ "mte_alge_0319": [
+  5,
+  "algebra: 36 + 1 + sqrt(1+a) - 4 = 33 + sqrt(1+a); step drops the + sqrt(1+a) term (the clean route is sqrt(16+16a) = 4sqrt(1+a), so the first radical is 2*sqrt(1+sqrt(1+a)))"
+ ],
+ "mte_alge_0863": [
+  4,
+  "false statement: (x+1)(y+1) = 455 is fixed, so 'maximize (x+1)(y+1)' says nothing about (x+y)xy; step 5's 'factors as close as possible' follows from it (the maximum is at 5*91)"
+ ],
+ "mte_inte_0258": [
+  2,
+  "false statement: the radius to (a,b) has slope b/a; step gives the slope from (2*1994, 2*1994), so the 'perpendicularity' equation of step 3 compares a line with itself"
+ ],
+ "mte_alge_0407": [
+  6,
+  "algebra: m^2 - 4m is not 4(m^2 - m); the uniqueness condition (discriminant of m^2 - 4m - 4n in m is zero) is never used, and step 21's 'm is a constant, set m - 4 = 0' is also invalid"
+ ],
+ "mte_prea_0093": [
+  3,
+  "false statement: the 9th of the 17 values is 551 (511, 532, 535, 540, 542, 542, 545, 550, 551); step says 542; step 4 then reports the stem 54 instead of 542 as the mode"
+ ],
+ "mte_coun_0439": [
+  4,
+  "UNSURE: arithmetic: 300/128 rounds down to 2, written as 1, and the listed terms add to 295, not the stated 294 (true count 296); unused, the decisive error is step 9, which takes the minimum count of 5s over the three factorials instead of adding them (24 + 49 + 74 = 147)"
+ ],
+ "mte_coun_0412": [
+  1,
+  "false method: dividing the 81 labelled distributions by 3! assumes every distribution has 6 distinct box orderings (81/6 is not an integer); the case counts that follow are wrong and the chain loops without an answer"
+ ],
+ "mte_coun_0315": [
+  0,
+  "false method: C(10,5) counts ordered team splits; the two teams are interchangeable, so the count is C(10,5)/2 = 126"
+ ],
+ "mte_numb_0047": [
+  1,
+  "arithmetic: 2222_3 = 80, not 91; the formula written, 3^3 + 3^2 + 3 + 1, is also wrong (it equals 40); step 2 also gets 55_6 = 11 (is 35), and the overlap should be 27..35"
+ ],
+ "mte_alge_0791": [
+  0,
+  "false statement: the quotient is linear/linear when the numerator shares ONE linear factor with (x+11)(x-4), not when it is a multiple of the denominator"
+ ],
+ "mte_prea_0224": [
+  3,
+  "false method: adds the semicircle and both quarter-circles; the region is the semicircle above BD plus the part below cut by the two quarter-circles, which rearranges into a 5 x 10 rectangle"
+ ],
+ "mte_numb_0248": [
+  1,
+  "false statement: ten unordered rectangles need 20 divisors (or 19 for a square), not 10"
+ ],
+ "mte_alge_0996": [
+  3,
+  "false method: (x-7)(y-7) = 49 has the factor pairs 1*49, 7*7, 49*1; step only sets each factor to sqrt(49) = 7, missing x = 8 and x = 56"
+ ],
+ "mte_geom_0461": [
+  2,
+  "arithmetic: 4 + 6 > x gives x < 10, written as x < 12; step 6 then treats |x - y| as taking only listed integer values"
+ ],
+ "mte_coun_0270": [
+  6,
+  "false statement: 2^9 subsets of the 9 composite divisors already exclude 1 (and include the empty set, as asked); there is nothing to subtract"
+ ],
+ "mte_prea_0109": [
+  4,
+  "omission: the right-handed girls (2x, as many as the left-handed girls) are left out of the total; 36 = 9x gives x = 4"
+ ],
+ "mte_inte_0589": [
+  5,
+  "algebra: factoring log a log b log c out of the cleared equation gives a wrong bracket ((log b)^2 log c / log a, ...); step 9 then divides to log a + log b + log c = 0. Step 12 also drops the 3xyz term from the sum of cubes; the chain loops without an answer"
+ ],
+ "mte_inte_0545": [
+  2,
+  "false statement: P(x) - log x is not a polynomial; the four roots then 'fit' a cubic and step 6 uses log 0 (the answer needs finite differences)"
+ ],
+ "mte_alge_0874": [
+  1,
+  "arithmetic: ceil(-pi) = -3, not -4, so f(-pi) = 9"
+ ],
+ "mte_coun_0058": [
+  3,
+  "arithmetic: the list of squares goes wrong at 90^2 = 8100 (written 8096) and continues with non-squares; the cube list of step 4 is also wrong from 24^3; the chain never counts and is cut at the token limit"
+ ],
+ "mte_inte_0425": [
+  4,
+  "algebra: b cannot be factored out of 3a^4*sqrt3*b - 6a^3*sqrt3*b^2 + 2 (the constant 2 has no factor b); step 7 then applies AM-GM to a negative term"
+ ],
+ "mte_alge_0468": [
+  2,
+  "false statement: in the case x^2 - 16 > 0 the step lists -3 and 5, but x = -3 gives x^2 - 16 = -7 (not in this case) and x = 5 gives 9 (not prime); it also skips x + 4 = -1 and x - 4 = -1. Step 5's list of four values is the later false claim (changed from 5 on review)"
+ ],
+ "mte_inte_0494": [
+  0,
+  "UNSURE: false statement (rule 3): says f(x) = g(x) 'is equivalent to' the first branch of f, dropping the 'otherwise' branch (f(2.7) = 0.1, the formula gives 0.9); the chain does split into both cases from step 1, and step 5's 'solutions' (treating the right side as a constant) are the decisive error (changed from 5 on review)"
+ ],
+ "mte_inte_0727": [
+  2,
+  "false statement: an x^2 term comes from the x-terms of TWO factors (and 1 from the rest), not three; the coefficient is the sum of pairwise products, -588"
+ ],
+ "mte_inte_0140": [
+  7,
+  "false statement: for k = 2^j both ceil(log2 k) and floor(log2 k) equal j; step says floor is j - 1 (so A - B counts the non-powers of 2: 999 - 9 = 990)"
+ ],
+ "mte_inte_0111": [
+  11,
+  "arithmetic: 1 - 1/2 + 1/4 - 3/4 = 0, written as -1/2 - 1/2 = -1; so 1 + z + z^2 = 0 (z is a cube root of unity), not -1"
+ ],
+ "mte_alge_1066": [
+  7,
+  "false statement: 6*sqrt3 = sqrt108, so a = 108; step reads a = 36 from the coefficient 6"
+ ],
+ "mte_alge_1049": [
+  11,
+  "arithmetic: g(-4/3) = -2 / (-1/3) = 6, written as -6; up to step 10 every g(f(x)) correctly equals x - 1 (the chain is cut at the token limit)"
+ ],
+ "mte_prea_0391": [
+  6,
+  "false statement: no placement is in the same row AND the same column (that would be the same square), so there is no overlap to subtract; step 7's 64 follows from it (the count is 64*14/2 = 448)"
+ ],
+ "mte_prea_0000": [
+  1,
+  "false statement: the number of further spins is not the number of entries on the spinner; it follows the longest divisor chain (20, 10, 2, 1: 4 spins in all)"
+ ],
+ "mte_inte_0153": [
+  5,
+  "UNSURE: algebra: over the common denominator, the b-term gets a minus sign ((b - a) = -(a - b)); step writes + for every term. Step 6's 'expansion' into elementary symmetric sums is the decisive error. Step 2's Vieta sums are written wrongly but carry the right values (0, 0, 2) and are used with their intended meaning, so under rule 2 they do not count"
+ ],
+ "mte_inte_0315": [
+  5,
+  "hidden error: b^2 + ab + b written as b(b+1) + a(b+1) (that adds an extra a); step 6's factor (b+1)(b+a) and the pairs (+-1/sqrt2, -1), (1/2, -1/2) are wrong (b(b+a+1) = 0 is right); the count 3 is a coincidence (it even lists 4 pairs)"
+ ],
+ "mte_alge_0445": [
+  6,
+  "UNSURE: x + y = -1, x - y = -17 gives (-9, 8), not (-9, -8); step 7 swaps the same two points, so the four points and the count are right (keep -1 if a harmless swap does not count)"
+ ],
+ "mte_prea_0137": [
+  3,
+  "hidden error: the sequence repeats every 24 terms (1..13..2), not 26; step 4's remainder 16 is also wrong (5000 = 26*192 + 8), and 'the 16th number is the 8th of the up sequence' rescues the answer by coincidence"
+ ]
+}

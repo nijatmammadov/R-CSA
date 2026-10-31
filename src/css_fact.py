@@ -39,18 +39,35 @@ def clean_claim(reply):
 
 
 class FactCSS:
-    def __init__(self, asker, judge, inner):
+    def __init__(self, asker, judge, inner, open_q=False, alone=False, judge_t=0.0, reuse=None, judge_ctx=None):
         self.a, self.j, self.inner = asker, judge, inner
+        self.ctx = 'none' if alone else (judge_ctx or 'full')
+        if self.ctx in ('question', 'prior') and not open_q:
+            raise ValueError('--judge-context %s is only written for open questions' % self.ctx)
+        self.alone = self.ctx != 'full'
+        self.open_q, self.judge_t, self.reuse = open_q, judge_t, reuse
         self.claim_prompt, self.claim_sha = pc.load_prompt('fact_claim.md')
-        self.probe_prompt, self.probe_sha = pc.load_prompt('fact_counterfactuals.md')
-        self.judge_prompt, self.judge_sha = pc.load_prompt('fact_judge.md')
+        self.probe_prompt, self.probe_sha = pc.load_prompt('open_counterfactuals.md' if open_q
+                                                           else 'fact_counterfactuals.md')
+        self.judge_prompt, self.judge_sha = pc.load_prompt(
+            {'none': 'step_judge_alone.md', 'question': 'open_judge_question.md', 'prior': 'open_judge_prior.md'}
+            .get(self.ctx, 'open_judge.md' if open_q else 'fact_judge.md'))
         self.lock = threading.Lock()
         self.unread = 0
         self.unparsed = 0
 
     def config(self):
-        return {'version': 'fact-1', 'claim_sha': self.claim_sha, 'probe_sha': self.probe_sha,
-                'judge_sha': self.judge_sha, 'probe_types': FACT_TYPES, 'n_regen': 0, 'prior_label': 'neutral'}
+        c = {'version': 'fact-1', 'claim_sha': self.claim_sha, 'probe_sha': self.probe_sha,
+             'judge_sha': self.judge_sha, 'probe_types': FACT_TYPES, 'n_regen': 0, 'prior_label': 'neutral'}
+        if self.open_q:
+            c['version'] = 'fact-open-1'
+        if self.alone:
+            c['judge_context'] = self.ctx
+        if self.judge_t:
+            c['judge_temperature'] = self.judge_t
+        if self.reuse:
+            c['probes_from'] = self.reuse
+        return c
 
     @staticmethod
     def _prior(prior):
@@ -75,7 +92,7 @@ class FactCSS:
         user = (self.judge_prompt.replace('<<QUESTION>>', problem).replace('<<PRIOR>>', self._prior(prior))
                 .replace('<<STEP>>', step))
         for _ in range(2):
-            _, tops = self.j.ask_logprobs(None, user, top=20, max_tokens=1)
+            _, tops = self.j.ask_logprobs(None, user, top=20, max_tokens=1, temperature=self.judge_t)
             p = letter_prob(tops)
             if p is not None:
                 return p
@@ -84,6 +101,8 @@ class FactCSS:
         raise Failed('no A/B among the top logprobs (top: %s)' % ', '.join('%r' % t for t, _ in tops[:5]))
 
     def judge_cf(self, problem, prior):
+        if self.alone:
+            return None
         try:
             return self.judge(problem, prior, 'N/A')
         except (Failed, pc.NoLogprobs):
@@ -98,11 +117,13 @@ class FactCSS:
         with ThreadPoolExecutor(max_workers=self.inner) as ex:
             return list(ex.map(go, jobs))
 
-    def run(self, rec):
+    def run(self, rec, prev=None):
         out = {k: rec[k] for k in ('id', 'subset', 'generator', 'label', 'problem')}
         full = [' '.join(s.split()) for s in rec['steps']]
         out.update(n_steps=len(full), model=self.a.model, config=self.config())
         errs = []
+        if prev is not None:
+            return self.rejudge(rec, prev, out, full)
 
         claims = [None] * len(full)
         for k, v, e in self._map(lambda k: self.claim(full[k]), range(len(full))):
@@ -153,6 +174,9 @@ class FactCSS:
                 row['alts'].append({'text': p, 'source': 'edit', 'slot': t, 'type': t, 'p': None})
                 alt_jobs.append((k, len(row['alts']) - 1))
 
+        return self._judge_alts(rec, rows, steps, alt_jobs, out, errs)
+
+    def _judge_alts(self, rec, rows, steps, alt_jobs, out, errs):
         unscored = []
         for (k, j), v, e in self._map(lambda kj: self.judge(rec['problem'], steps[:kj[0]],
                                                            rows[kj[0]]['alts'][kj[1]]['text']), alt_jobs):
@@ -171,6 +195,33 @@ class FactCSS:
             out['status'] = 'ok'
         return out
 
+    def rejudge(self, rec, prev, out, full):
+        if len(prev['steps']) != len(full):
+            out.update(status='error', error='--reuse run has %d steps, the chain %d' % (len(prev['steps']), len(full)))
+            return out
+        steps = [r['text'] for r in prev['steps']]
+        rows = [{'i': k, 'text': r['text'], 'text_full': full[k], 'shortened': r['shortened'], 'p': None,
+                 'p_cf': None, 'alts': [{'text': x['text'], 'source': x['source'], 'slot': x['slot'],
+                                         'type': x['type'], 'p': None} for x in r['alts']],
+                 'dropped': dict(r.get('dropped') or {}), 'regen': []} for k, r in enumerate(prev['steps'])]
+        errs = []
+        jobs = [(k, 'p') for k in range(len(rows))] + [(k, 'p_cf') for k in range(len(rows))]
+
+        def first(job):
+            k, slot = job
+            return (self.judge(rec['problem'], steps[:k], steps[k]) if slot == 'p'
+                    else self.judge_cf(rec['problem'], steps[:k]))
+        for (k, slot), v, e in self._map(first, jobs):
+            if e is not None:
+                errs.append('step %d %s: %s' % (k, slot, str(e)[:200]))
+            else:
+                rows[k][slot] = v
+        if errs:
+            out.update(status='error', error='; '.join(errs)[:1500])
+            return out
+        alt_jobs = [(k, j) for k, row in enumerate(rows) for j in range(len(row['alts']))]
+        return self._judge_alts(rec, rows, steps, alt_jobs, out, errs)
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -188,6 +239,11 @@ def main():
     ap.add_argument('--max-attempts', type=int, default=3)
     ap.add_argument('--price', default=None, help='USD per million tokens IN,OUT')
     ap.add_argument('--budget', type=float, default=None, help='USD; stop after this much (needs --price)')
+    ap.add_argument('--independent', action='store_true',
+                    help='judge each claim and probe alone, without the question and the previous steps')
+    ap.add_argument('--judge-context', default='full', choices=['full', 'none', 'question', 'prior'])
+    ap.add_argument('--judge-temperature', type=float, default=0.0)
+    ap.add_argument('--reuse', default=None, help='earlier output of this script: reuse its claims and probes')
     a = ap.parse_args()
     pin, pout = ([float(x) for x in a.price.split(',')] if a.price else (None, None))
     if a.budget is not None and pin is None:
@@ -197,8 +253,19 @@ def main():
     data = pc.load_processbench(['gsm8k'], a.generator, a.from_json, a.limit)
     if not data:
         raise SystemExit('no chains for %s in %s' % (a.generator, a.from_json))
-    if any(r.get('gold') not in ('yes', 'no') for r in data):
-        raise SystemExit('css_fact.py is for yes/no chains; use css.py for arithmetic chains')
+    golds = {'free' if r.get('gold') == 'free' else 'yn' if r.get('gold') in ('yes', 'no') else 'other' for r in data}
+    if golds not in ({'yn'}, {'free'}):
+        raise SystemExit('css_fact.py is for yes/no or open-question chains (one kind per file); '
+                         'use css.py for arithmetic chains')
+    prev = None
+    if a.reuse:
+        prev = {r['id']: r for r in json.load(open(a.reuse, encoding='utf-8')) if r.get('status') == 'ok'}
+        if any('judge_context' in r['config'] or 'probes_from' in r['config'] for r in prev.values()):
+            raise SystemExit('--reuse needs a run that generated its own probes')
+        left = [r['id'] for r in data if r['id'] not in prev]
+        if left:
+            print('  %d chains have no finished run in %s and are skipped: %s' % (len(left), a.reuse, left[:10]))
+        data = [r for r in data if r['id'] in prev]
     asker = pc.Asker(pc.make_client(a.api), model, pc.provider_body(a.api, a.or_provider, a.quant))
     judge = (pc.Asker(pc.make_client(a.api), model, pc.provider_body(a.api, a.judge_provider, a.quant))
              if a.judge_provider else asker)
@@ -206,7 +273,11 @@ def main():
         judge.ask_logprobs(None, 'Is Paris in France? (A) Yes (B) No. Answer with a single letter.', top=5, max_tokens=1)
     except pc.NoLogprobs as e:
         raise SystemExit('needs token logprobs: %s (check_logprobs.py lists providers that return them)' % e)
-    css = FactCSS(asker, judge, a.inner)
+    if a.independent and a.judge_context not in ('full', 'none'):
+        raise SystemExit('--independent is --judge-context none')
+    ctx = 'none' if a.independent else a.judge_context
+    css = FactCSS(asker, judge, a.inner, open_q=golds == {'free'}, judge_ctx=ctx,
+                  judge_t=a.judge_temperature, reuse=os.path.basename(a.reuse) if a.reuse else None)
     cfg = dict(css.config(), providers={'generation': a.or_provider, 'judge': a.judge_provider or a.or_provider})
 
     done = {r['id']: r for r in json.load(open(a.out, encoding='utf-8'))} if os.path.exists(a.out) else {}
@@ -217,7 +288,9 @@ def main():
         print('  %d chains were run with other prompts or settings; redoing them' % len(stale))
     todo = [r for r in data if done.get(r['id'], {}).get('status') != 'ok'
             and done.get(r['id'], {}).get('attempts', 0) < a.max_attempts]
-    print('R-CSA step probes, non-arithmetic | %s | %d chains, %d to run' % (model, len(data), len(todo)), flush=True)
+    print('R-CSA step probes, non-arithmetic | %s | %s | judge %s, T=%g%s | %d chains, %d to run'
+          % (model, 'open questions' if golds == {'free'} else 'yes/no', ctx,
+             a.judge_temperature, ' | probes from %s' % a.reuse if a.reuse else '', len(data), len(todo)), flush=True)
 
     def spent():
         tk = {'in': asker.tokens['in'] + (judge.tokens['in'] if judge is not asker else 0),
@@ -229,7 +302,7 @@ def main():
         batch = todo[st:st + a.workers * 2]
         try:
             with ThreadPoolExecutor(max_workers=a.workers) as ex:
-                futs = [ex.submit(css.run, r) for r in batch]
+                futs = [ex.submit(css.run, r, prev[r['id']] if prev else None) for r in batch]
                 for f in as_completed(futs):
                     r = f.result()
                     r['config'] = cfg

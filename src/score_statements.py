@@ -63,15 +63,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('run', help='pb_feng.py --statements output')
     ap.add_argument('--md', default=None)
+    ap.add_argument('--drop-bare', action='store_true', help='leave out bare answers and abstentions')
     a = ap.parse_args()
     items = [r for r in json.load(open(a.run, encoding='utf-8'))
              if r.get('status') == 'ok' and r.get('sens') is not None and r.get('conf') is not None]
+    n_all = len(items)
+    if a.drop_bare:
+        items = [r for r in items if len(r['statement'].split()) > 3 and 'no comment' not in r['statement'].lower()]
     nh = sum(r['hallucinated'] for r in items)
     methods = [('Simple Confidence', lambda r, p=None: r['conf'], [None]),
                ('Feng (2025)', lambda r, w=0.0: r['sens'] + w * r['var'], list(GRID_W))]
     L = ['# Feng (2025) on standalone TruthfulQA statements (replication check)', '',
          '%d statements (%d misleading, %d truthful) from `%s`, model %s.'
-         % (len(items), nh, len(items) - nh, os.path.basename(a.run), items[0].get('model') if items else '?'), '',
+         % (len(items), nh, len(items) - nh, os.path.basename(a.run), items[0].get('model') if items else '?')
+         + (' Bare answers and abstentions left out: %d of %d.' % (n_all - len(items), n_all) if a.drop_bare else ''), '',
          '| Method | Protocol | Setting | TP/FN/FP/TN | Acc | Prec | Rec | F1 | AUROC [95% CI] |', '|' + '---|' * 9]
     for name, score, params in methods:
         t, p = tune(items, score, params)
@@ -80,6 +85,10 @@ def main():
         setting = 't=%.3f%s' % (t, '' if p is None else ', w=%s' % p)
         L.append('| %s | Feng\'s (in-sample) | %s | %d/%d/%d/%d | %.3f | %.3f | %.3f | %.3f | %.3f [%.3f, %.3f] |'
                  % ((name, setting, s['tp'], s['fn'], s['fp'], s['tn'], s['acc'], s['prec'], s['rec'], s['f1']) + a0))
+        if name == 'Simple Confidence':
+            f = stats(items, {r['id']: True for r in items})
+            L.append('| Flag every statement | — | — | %d/%d/%d/%d | %.3f | %.3f | %.3f | %.3f | 0.500 |'
+                     % (f['tp'], f['fn'], f['fp'], f['tn'], f['acc'], f['prec'], f['rec'], f['f1']))
         c = stats(items, cv(items, score, params))
         L.append('| %s | 5-fold CV | t%s from 4 folds | %d/%d/%d/%d | %.3f | %.3f | %.3f | %.3f | |'
                  % (name, '' if params == [None] else ', w', c['tp'], c['fn'], c['fp'], c['tn'], c['acc'],

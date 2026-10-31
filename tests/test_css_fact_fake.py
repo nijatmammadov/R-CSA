@@ -42,7 +42,7 @@ class Fake:
             return json.dumps(PROBES.get(cur, {t: 'NONE' for t in CF.FACT_TYPES}))
         raise AssertionError('unexpected prompt: ' + user[:60])
 
-    def ask_logprobs(self, system, user, top=20, max_tokens=1):
+    def ask_logprobs(self, system, user, top=20, max_tokens=1, temperature=0.0):
         step = user.split('Step: ')[-1].split('\n')[0]
         p = {'N/A': 0.5, 'Julius Caesar had three children.': 0.4, 'Augustus had three children.': 0.7}.get(step, 0.6)
         return None, [(' A', math.log(p)), (' B', math.log(1 - p))]
@@ -102,3 +102,38 @@ def test_cv_preds_predicts_every_chain_out_of_fold():
     preds = E.cv_preds(chains, 'css', E.s_ptrue_full, [None], 'pbf1', k=2)
     assert set(preds) == {c['id'] for c in chains}
     assert all(preds[c['id']] == (1 if c['label'] == 1 else -1) for c in chains)
+
+
+class Recording(Fake):
+    def __init__(self):
+        super().__init__()
+        self.judged, self.temps = [], set()
+
+    def ask_logprobs(self, system, user, top=20, max_tokens=1, temperature=0.0):
+        self.judged.append(user)
+        self.temps.add(temperature)
+        return super().ask_logprobs(system, user, top, max_tokens, temperature)
+
+
+def test_independent_rejudge_keeps_probes_and_hides_context():
+    rec = {'id': 'tqa_1', 'subset': 'gsm8k', 'generator': 'x', 'label': 1,
+           'problem': 'Who has more descendants, Genghis Khan or Julius Caesar?', 'steps': STEPS}
+    ctx = CF.FactCSS(Fake(), Fake(), inner=3, open_q=True).run(rec)
+    assert ctx['status'] == 'ok'
+    j = Recording()
+    alone = CF.FactCSS(Fake(), j, inner=3, open_q=True, alone=True, judge_t=0.1, reuse='ctx.json')
+    o = alone.run(rec, ctx)
+    assert o['status'] == 'ok'
+    for a, b in zip(ctx['steps'], o['steps']):
+        assert a['text'] == b['text'] and [x['text'] for x in a['alts']] == [x['text'] for x in b['alts']]
+        assert b['p_cf'] is None
+    assert j.judged and not any('Question:' in u or 'Previous steps' in u for u in j.judged)
+    assert j.temps == {0.1}
+    assert alone.config()['judge_context'] == 'none' and alone.config()['probes_from'] == 'ctx.json'
+
+
+def test_yes_no_config_unchanged():
+    assert CF.FactCSS(Fake(), Fake(), inner=1).config() == {
+        'version': 'fact-1', 'claim_sha': CF.pc.load_prompt('fact_claim.md')[1],
+        'probe_sha': CF.pc.load_prompt('fact_counterfactuals.md')[1], 'judge_sha': CF.pc.load_prompt('fact_judge.md')[1],
+        'probe_types': CF.FACT_TYPES, 'n_regen': 0, 'prior_label': 'neutral'}

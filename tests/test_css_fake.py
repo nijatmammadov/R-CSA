@@ -38,7 +38,7 @@ class Fake:
             return next(self.regen)
         raise AssertionError('unexpected prompt: ' + user[:60])
 
-    def ask_logprobs(self, system, user, top=20, max_tokens=1):
+    def ask_logprobs(self, system, user, top=20, max_tokens=1, temperature=0.0):
         step = user.split('Step: ')[-1].split('\n')[0]
         p = {'N/A': 0.5, 'pay = 30 * 12 = 365': 0.3, 'pay = 30 * 12 = 360': 0.8}.get(step, 0.6)
         return None, [(' A', math.log(p)), (' B', math.log(1 - p))]

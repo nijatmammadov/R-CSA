@@ -49,6 +49,7 @@ MODEL_IDS = {
         'Gemma-3-12B-it': 'google/gemma-3-12b-it',
         'Mistral-Small-3.1-24B': 'mistralai/mistral-small-3.1-24b-instruct',
         'Gemma-4-31B-it': 'google/gemma-4-31b-it',
+        'Mistral-Nemo-12B': 'mistralai/mistral-nemo',
     },
     'groq': {
         'Llama-3.1-8B-Instruct': 'llama-3.1-8b-instant',
@@ -340,9 +341,9 @@ class Asker:
         r = self._create(system, user, max_tokens, temperature)
         return r.choices[0].message.content or ''
 
-    def ask_logprobs(self, system, user, top=20, max_tokens=1):
+    def ask_logprobs(self, system, user, top=20, max_tokens=1, temperature=0.0):
         for attempt in range(LOGPROB_TRIES):
-            r = self._create(system, user, max_tokens, 0.0,
+            r = self._create(system, user, max_tokens, temperature,
                              extra={'logprobs': True, 'top_logprobs': top})
             lp = getattr(r.choices[0], 'logprobs', None)
             content = getattr(lp, 'content', None) if lp is not None else None

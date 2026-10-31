@@ -54,6 +54,10 @@ def main():
     ap.add_argument('--all', action='store_true', help='also try providers that do not list logprobs')
     ap.add_argument('--raw', default=None, metavar='PROVIDER',
                     help='print the raw replies of that provider to the R-CSA prompts that read one token')
+    ap.add_argument('--rate', default=None, metavar='PROVIDER',
+                    help='send --repeat single calls per temperature to that provider; count logprob replies')
+    ap.add_argument('--temps', default='0,0.1')
+    ap.add_argument('--repeat', type=int, default=20)
     a = ap.parse_args()
     if a.search:
         return search(a.search)
@@ -61,6 +65,8 @@ def main():
         raise SystemExit('give --model <id> or --search <text>')
     if a.raw:
         return raw(a.model, a.raw)
+    if a.rate:
+        return rate(a.model, a.rate, [float(t) for t in a.temps.split(',')], a.repeat)
 
     eps = endpoints(a.model)
     if not eps:
@@ -91,6 +97,28 @@ def main():
             print('  %-22s NO logprobs returned' % name)
         except Exception as e:
             print('  %-22s failed: %s' % (name, str(e)[:120]))
+
+
+def rate(model, provider, temps, n):
+    client = pc.make_client('openrouter')
+    body = pc.provider_body('openrouter', order=provider)
+    for t in temps:
+        got, err, served = 0, 0, {}
+        for _ in range(n):
+            try:
+                r = client.chat.completions.create(model=model, messages=[{'role': 'user', 'content': PROMPT}],
+                                                   max_tokens=1, temperature=t, logprobs=True, top_logprobs=20,
+                                                   extra_body=body, timeout=120)
+            except Exception as e:
+                err += 1
+                print('  T=%g error: %s' % (t, str(e)[:100]))
+                continue
+            ch = r.choices[0] if getattr(r, 'choices', None) else None
+            lp = getattr(ch, 'logprobs', None) if ch else None
+            got += bool(getattr(lp, 'content', None))
+            pv = str(getattr(r, 'provider', None))
+            served[pv] = served.get(pv, 0) + 1
+        print('T=%g: %d/%d calls returned logprobs, %d errors | served by %s' % (t, got, n, err, served), flush=True)
 
 
 def raw(model, provider):

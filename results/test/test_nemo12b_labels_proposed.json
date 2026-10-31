@@ -1,0 +1,282 @@
+{
+ "plat_0318": [
+  3,
+  "omission: the second train arrives 50 min after the first train's scheduled arrival (step 1) and stays 5 min, so the third arrives 50 + 5 + 60 = 115 min after it; step 3 counts only 5 + 60 = 65, dropping the 50"
+ ],
+ "plat_0462": [
+  0,
+  "misreading: labour is billed per hour or part thereof, so 2.25 h bills as 3 h = $105; step 0 uses 35 * 2.25 = $78.75"
+ ],
+ "plat_0691": [
+  0,
+  "misreading: 3 days = 72 hours, so 50 * 72 = 3600 km; step 0 multiplies 50 km/h by 3 (days) and gets 150 km"
+ ],
+ "plat_0194": [
+  -1,
+  "PARSER: every step is true and the answer line says 30 more badges; the parser took the 1 of '1 year time frame'"
+ ],
+ "plat_0519": [
+  1,
+  "UNSURE: false statement: he walks 4 days a week for 3 weeks = 12 days; step 1 divides the 21 calendar days by 4 (5.25 'days'). Alternative: step 0 (3*7 = 21 is true as calendar days, but the relevant count is 3*4 = 12)"
+ ],
+ "plat_0465": [
+  0,
+  "misreading: $500 buys 100 books, so a book costs $5; step 0 divides 27000/500 = 54 and calls it the number of books"
+ ],
+ "plat_0276": [
+  0,
+  "misreading: the two pizzas cost $30 together; step 0 takes $30 each (2*30 = 60)"
+ ],
+ "plat_0713": [
+  1,
+  "arithmetic: the nine scores sum to 630; step 1 gets 670"
+ ],
+ "plat_0345": [
+  5,
+  "false statement: after selling 150 of 100 ordered he is 50 short, so the 100 new candies leave 100 - 50 = 50 to sell; step 5 adds sold + ordered = 250"
+ ],
+ "plat_0060": [
+  0,
+  "UNSURE: misreading: he did not sell all 13 sets (he received 160 + 5 = 165, i.e. 11 sets); step 0 takes the revenue as 13*15 = 195. Alternative: step 3 (subtracts the $5 he has left from $35 as if he spent it)"
+ ],
+ "plat_0123": [
+  7,
+  "omission: the total must include the $10 bacon (24 + 12 + 14 + 10 = 60); step 7 sums only chicken, strawberries and apples ($50)"
+ ],
+ "plat_0141": [
+  1,
+  "misreading: the water doubles once after the day of rain (8000), then rises by 6000; step 1 doubles it again on a 'second day' (16000)"
+ ],
+ "plat_0686": [
+  3,
+  "UNSURE: misreading: an adult bowl is 2 child bowls, so dinner uses 2*2 + 2 = 6 child bowls and 2 remain; step 3 subtracts the 4 bowls as if all were child bowls (8 - 4 = 4). Alternative: step 2 ('4 bowls will be used' is a true count but mixes the two sizes)"
+ ],
+ "plat_0754": [
+  0,
+  "misreading: one $3 loaf makes 10 sandwiches, so bread for 10 sandwiches costs $3; step 0 multiplies 3 * 10 = $30"
+ ],
+ "plat_0458": [
+  4,
+  "misreading: the increase is 5% of the ORIGINAL price each year ($6 a year: 126, 132, 138); step 4 compounds, 126 * 1.05 = 132.30 (step 3's 126 is right under either reading)"
+ ],
+ "plat_0025": [
+  1,
+  "misreading: stacked girls add one height per layer (3 layers of 64\" + 60\" = 252\"); step 1 adds the heights of all 4 girls on the bottom layer (256\")"
+ ],
+ "plat_0796": [
+  2,
+  "UNSURE: misreading: buy one get one 50% off discounts only the second shirt ($8 + $4 = $12); step 2 says the second is 'also' 50% off, so both are discounted. Alternative: step 0 (calls the first shirt 50% off; true only if 'first' means the discounted one)"
+ ],
+ "plat_0683": [
+  5,
+  "algebra: x + (x+3) + (x-2) + 3(x+3) - 1 = 6x + 9; step 5 simplifies to 4x + 6"
+ ],
+ "plat_0370": [
+  4,
+  "algebra: x/2 + x + x = 5x/2; step 4 combines to 3x/2 (step 3's equation is right)"
+ ],
+ "plat_0214": [
+  0,
+  "false statement: 3*30 = 90 is Bill's age at the second sighting, not an age difference between Bill and his dad; step 0 calls 90 the age difference (step 2's 150 - 90 then means nothing)"
+ ],
+ "plat_0390": [
+  4,
+  "misreading and arithmetic: the raise starts on the first day, so all 52 weeks are at $2100 ($109,200); step 4 keeps one week at $2000, and 2100*51 + 2000 is 109,100, not 105,900"
+ ],
+ "plat_0737": [
+  -1,
+  "PARSER: every step is true; the chain answers with the two counts, 86 glasses and 42 plates, whose sum is the gold 128; the parser took 42 (same question as Mistral-7B plat_0737)"
+ ],
+ "plat_0093": [
+  2,
+  "false statement: 30 - 18 = 12 are the bales LEFT; step 2 calls them 'bales removed', and step 3 subtracts them again (30 - 12 = 18)"
+ ],
+ "plat_0300": [
+  -1,
+  "PARSER: every step is true and the answer is 12 days; the parser took the 600 from 'height to be 600 inches'"
+ ],
+ "plat_0117": [
+  0,
+  "misreading: there are 8 high chairs and 5*8 = 40 regular chairs; step 0 calls 40 the number of high chairs"
+ ],
+ "plat_0283": [
+  3,
+  "false statement: he spends $10 a day, so 4 days give $40 = 8 wooden figures; step 3 multiplies 4 days * $5 and calls it 20 figures"
+ ],
+ "plat_0112": [
+  4,
+  "UNSURE: false statement: he needs 48 - 40 = 8 inches = exactly 4 years; step 4 rounds 4.02 years (an artefact of rounding 40/12 to 3.33 in step 0) up to 5. Alternative: step 2 (8.04 inches, the first value made wrong by the rounding)"
+ ],
+ "plat_0342": [
+  0,
+  "misreading: March 1 to April 19 is 31 + 19 = 50 days; step 0 counts all of March and April (61)"
+ ],
+ "plat_0767": [
+  0,
+  "misreading: the 2% is charged once ($6); step 0 multiplies it by 11 months ($66)"
+ ],
+ "plat_0551": [
+  -1,
+  "PARSER: every step is true and the answer is 18 more vlogs; the parser took the 72 from '72 vlogs per month'"
+ ],
+ "plat_0161": [
+  -1,
+  "UNITS ONLY: the chain computes 84 cents and answers $0.84; the question asks for cents"
+ ],
+ "plat_0126": [
+  0,
+  "misreading: pay is $15 per hour and Monday has 5 hours ($75); step 0 multiplies by the 4 classes ($60)"
+ ],
+ "plat_0077": [
+  1,
+  "false statement: she still needs $50 of the $400, so she has 400 - 50 = 350; step 1 adds the $50 instead (450 'needed')"
+ ],
+ "plat_0792": [
+  2,
+  "UNSURE: misreading: the company's rule is volume in cubic feet * 5.9 = gallons; step 2 applies 5.9 to a volume already in gallons as an 'evaporation' factor. Alternative: step 1 (converts with 7.48 gal per cubic foot, physically true but not the instructed rule)"
+ ],
+ "plat_0034": [
+  1,
+  "misreading: at weekends soda replaces only the dinner glass, so he drinks 3 glasses a day; step 1 says water only with dinner (1 a day)"
+ ],
+ "plat_0362": [
+  2,
+  "false statement: after giving 10 away Boris has 90; step 2 still uses 100 (100 - 87 = 13)"
+ ],
+ "plat_0281": [
+  3,
+  "misreading: the bonus (half a month's salary) is paid once; step 3 adds it to every month's income"
+ ],
+ "plat_0114": [
+  -1,
+  "UNITS ONLY: the chain computes 90 cents and answers $0.90; the question asks for cents"
+ ],
+ "plat_0623": [
+  1,
+  "misreading: each level has half the area of the level BELOW, so going down from the 16 sq ft top doubles (32, 64, 128); step 1 halves going down (8)"
+ ],
+ "plat_0781": [
+  2,
+  "misreading: the percentage is of the shark's length (10 ft), not shark plus remoras; step 2 adds them to 11 ft"
+ ],
+ "plat_0638": [
+  1,
+  "UNSURE: heading slip used later: T = 40 + 0.6T gives the TOTAL bill, $100, but steps 1-4 name it 'total bill before the heartworm check'; step 5 acts on that name and adds the check again (100 + 60 = 160). Alternative: step 5 (the first wrong number)"
+ ],
+ "plat_0633": [
+  3,
+  "arithmetic: pages = minutes * 2/1.5 = 180 * 4/3 = 240; step 3 divides instead (180 / 2 * 1.5 = 135); step 1's inverse use for minutes is right"
+ ],
+ "plat_0317": [
+  2,
+  "misreading: only 8 of the 10 called friends bring spouses; step 2 gives every friend a spouse (10). The final sum also leaves out Alex herself (gold 319 = 300 + 18 + 1)"
+ ],
+ "plat_0432": [
+  0,
+  "arithmetic: 2 * 2.20 * 5 = $22; step 0 says $44"
+ ],
+ "plat_0309": [
+  0,
+  "false statement: the first three tests total 300; step 0 says 100"
+ ],
+ "plat_0797": [
+  -1,
+  "PARSER: every step is true and the answer is 38; the parser took the 8 from 'in 8 years'"
+ ],
+ "plat_0007": [
+  1,
+  "misreading: 3 potatoes make 3 - 1 = 2 scoops; step 1 says 3 potatoes make 1 scoop"
+ ],
+ "plat_0145": [
+  2,
+  "misreading: the question asks for the ADDITIONAL hours (5); step 2 adds the original 3 hours"
+ ],
+ "plat_0517": [
+  2,
+  "algebra: 4x + 2*2x = 8x; step 2 writes 4x + 4x = 6x"
+ ],
+ "plat_0690": [
+  1,
+  "false statement: 80 + 23 = 103 is not what she had before buying (80 + x = 220 + 23); step 1 invents it"
+ ],
+ "plat_0564": [
+  1,
+  "false statement: making 5 new pens uses up the 25 empty ones, it does not leave 20; step 1 subtracts 25 - 5 = 20 (and the 6th pen from the 5 new ones is never made)"
+ ],
+ "plat_0616": [
+  1,
+  "false statement: etching is $4 per frame, 44 * 4 = $176; step 1 multiplies the $880 frame total by $4 ($3520)"
+ ],
+ "plat_0580": [
+  -1,
+  "PARSER: every step is true; the chain answers with the two counts, 4 blue and 6 red, whose sum is the gold 10; the parser took 6 (same question as Mistral-7B plat_0580)"
+ ],
+ "plat_0798": [
+  0,
+  "arithmetic: 5 * 25 * 4 = 500; step 0 multiplies by the 4 weeks twice (500 * 4 = 2000)"
+ ],
+ "plat_0479": [
+  -1,
+  "PARSER: every step is true and the answer is 35; the parser took the 7 from '7th grade'"
+ ],
+ "plat_0068": [
+  0,
+  "false statement: 3 full boxes + 2 loose = 26 means 8 pencils a box; step 0 assumes 4 a box (and contradicts the given 26)"
+ ],
+ "plat_0096": [
+  4,
+  "omission: the total is 900 + 750 + 400 + 400 = 2450; step 4 sums only the arms-down taps"
+ ],
+ "plat_0230": [
+  2,
+  "arithmetic: 175 + 140 + 280 = 595; step 2 says 605"
+ ],
+ "plat_0047": [
+  2,
+  "false statement: after 6 + 8 = 14 months the first year is over and 10 months at $14 remain; step 2 claims 6 more months at $14 'in the first year', and step 3 adds 12 more"
+ ],
+ "plat_0189": [
+  0,
+  "false statement: 20 cars went through in the LAST 15 minutes; step 0 sets the total that drove through to 20"
+ ],
+ "plat_0601": [
+  1,
+  "misreading: falling back 5 spots from 1st gives 6th place; step 1 subtracts (1 - 5 = -4) and calls it 96th"
+ ],
+ "plat_0072": [
+  0,
+  "misreading: the month has 30 days and the next three days are inside them; step 0 adds them to make 33"
+ ],
+ "plat_0373": [
+  1,
+  "false statement: the 30 letters already include Jennie's 20; step 1 adds them again (30 + 20 = 50)"
+ ],
+ "plat_0629": [
+  0,
+  "arithmetic: 12 + 3 + 24 = 39; step 0 says 49"
+ ],
+ "plat_0770": [
+  2,
+  "algebra: the setting X satisfies 1.04X = 520, so X = 500; step 2 subtracts 4% of 520 (499.2)"
+ ],
+ "plat_0235": [
+  1,
+  "UNSURE: misreading: .75 bags per INVITED guest already accounts for no-shows, so 16 * .75 = 12 bags; step 1 applies .75 again to the 12 attendees (9). Alternative: step 0 (12 attendees is true but sets up the double discount); same pattern as Mistral-7B plat_0235"
+ ],
+ "plat_0032": [
+  4,
+  "arithmetic: 6 pounds = 3 pairs at $6 = $18; step 4 counts two pairs plus one half-price pound ($14)"
+ ],
+ "plat_0568": [
+  1,
+  "false statement: 1-inch walls take 2 inches off each dimension (3*4*2 = 24 per box); step 1 says the walls 'add 6 inches' and computes a 144 cubic-inch wall volume"
+ ],
+ "plat_0794": [
+  1,
+  "false statement: the goats must be 30% of the NEW total, x/(14 + x) = 0.3, x = 6; step 1 takes 30% of the current 14 (4.2)"
+ ],
+ "plat_0108": [
+  2,
+  "arithmetic: 300 + 312 = 612; step 2 writes 712"
+ ]
+}

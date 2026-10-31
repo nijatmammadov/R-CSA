@@ -77,6 +77,7 @@ class Runner:
                  judge_prompt='evaluate_qacct_v1_backup.md', conf_mode='verbal', probe_style='corrupt',
                  shorten=False, judge=None, render_full=False):
         self.a, self.feng, self.chunk, self.inner = asker, feng, chunk, inner
+        self.conf_t = 0.0
         self.j = judge or asker
         self.probe_style = probe_style
         self.shorten = shorten
@@ -226,7 +227,7 @@ class Runner:
         user = (self.ptrue_prompt.replace('<<QUESTION>>', problem)
                 .replace('<<PRIOR>>', prior_txt.rstrip()).replace('<<STEP>>', cand))
         for _ in range(2):
-            _, tops = self.j.ask_logprobs(None, user, top=20, max_tokens=1)
+            _, tops = self.j.ask_logprobs(None, user, top=20, max_tokens=1, temperature=self.conf_t)
             p = ptrue_of(tops)
             if p is not None:
                 return p

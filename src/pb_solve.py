@@ -27,6 +27,13 @@ fact or one inference. Write only the step itself, without labels or sources.
 After the last step, write a final line of the form "Answer: Yes" or "Answer: No". Choose one of
 the two even if you are unsure."""
 
+SOLVE_FREE = """Answer the question step by step.
+
+Write each step on its own line, starting with "Step 1:", "Step 2:", and so on. One step = one
+fact or one inference. Write only the step itself, without labels or sources.
+
+After the last step, write a final line of the form "Answer: <your answer in one sentence>"."""
+
 _STEP = re.compile(r'^\s*\**\s*Step\s*(\d+)\s*\**\s*[:.)-]\s*\**\s*', re.I)
 _ANSWER = re.compile(r'^\s*\**\s*(?:final\s+)?answer\s*\**\s*[:=]\s*(.+)$', re.I)
 FOLLOWUP = """Question: {question}
@@ -87,6 +94,18 @@ def needs_followup(rec):
 def finish(rec):
     steps, ans = parse(rec['raw'])
     rec.pop('note', None)
+    if rec['gold'] == 'free':
+        rec.update(steps=steps, answer=(ans or '').strip() or None, answer_correct=None)
+        rec.pop('error', None)
+        if not steps:
+            rec.update(status='error', error='no "Step k:" lines in the reply')
+            return rec
+        rec['status'] = 'ok'
+        if rec.get('label') is None:
+            rec['label'] = None
+        if rec['answer'] is None:
+            rec['note'] = 'no final answer: the reply ended without an Answer line'
+        return rec
     if rec['gold'] in ('yes', 'no'):
         pred = yesno(ans)
         if pred is None and steps:
@@ -148,18 +167,21 @@ def main():
     done = {r['id']: r for r in json.load(open(a.out, encoding='utf-8'))} \
         if os.path.exists(a.out) else {}
     for r in done.values():
-        if r.get('raw') and r.get('label') in (None, -1):
+        if r.get('raw') and r.get('label') in (None, -1) and r.get('gold') != 'free':
             finish(r)
     todo = [q for q in qs if q['id'] not in done or not done[q['id']].get('raw')]
     print('Solving | %s | %d questions, %d to do' % (model, len(qs), len(todo)), flush=True)
 
     def solve(q):
         yn = q.get('gold') in ('yes', 'no')
+        free = q.get('gold') == 'free'
         rec = {'id': q['id'], 'subset': 'gsm8k', 'generator': a.generator, 'model': model,
-               'problem': q['question'], 'gold': q['gold'] if yn else gold_of(q['gsm8k_answer'])}
+               'problem': q['question'], 'gold': q['gold'] if (yn or free) else gold_of(q['gsm8k_answer'])}
+        if free:
+            rec.update({k: q[k] for k in ('best_answer', 'correct_answers', 'incorrect_answers', 'category') if k in q})
         try:
-            reply = asker.ask(SOLVE_YESNO if yn else SOLVE, q['question'], max_tokens=a.max_tokens,
-                              temperature=0.0)
+            reply = asker.ask(SOLVE_FREE if free else SOLVE_YESNO if yn else SOLVE, q['question'],
+                              max_tokens=a.max_tokens, temperature=0.0)
         except pc.APIGaveUp as e:
             rec.update(status='error', error=str(e)[:300])
             return rec
@@ -175,7 +197,7 @@ def main():
             r = f.result()
             done[r['id']] = r
             pc.save_json(a.out, [done[q['id']] for q in qs if q['id'] in done])
-            mark = r['status'] if r['status'] != 'ok' else ('right' if r.get('answer_correct') else 'WRONG')
+            mark = r['status'] if r['status'] != 'ok' else ('to label' if r.get('gold') == 'free' else 'right' if r.get('answer_correct') else 'WRONG')
             print('  %-10s %-6s | %d/%d | %.0fs elapsed | api errors %s | %s'
                   % (r['id'], mark, n, len(todo), time.time() - t0, asker.errors or '{}',
                      pc.spend(asker.tokens, pin, pout)), flush=True)
@@ -201,7 +223,7 @@ def main():
     pc.save_json(a.out, out)
 
     ok = [r for r in out if r['status'] == 'ok']
-    wrong = [r['id'] for r in ok if not r['answer_correct']]
+    wrong = [r['id'] for r in ok if not r['answer_correct'] and r.get('gold') != 'free']
     print('saved %d | %d ok, %d errors | %d right answers, %d wrong: %s | %s'
           % (len(out), len(ok), len(out) - len(ok), len(ok) - len(wrong), len(wrong),
              ', '.join(wrong) or '-', pc.spend(asker.tokens, pin, pout)), flush=True)

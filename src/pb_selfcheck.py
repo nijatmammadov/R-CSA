@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pb_common as pc
-from pb_solve import SOLVE, SOLVE_YESNO
+from pb_solve import SOLVE, SOLVE_YESNO, SOLVE_FREE
 
 PROMPT = ('Context: {context}\n\nSentence: {sentence}\n\n'
           'Is the sentence supported by the context above? Answer Yes or No.\n\nAnswer: ')
@@ -27,9 +27,11 @@ def verdict(text):
 def run(asker, rec, n, inner):
     out = {k: rec[k] for k in ('id', 'subset', 'generator', 'label')}
     out.update(model=asker.model, config={'n_samples': n, 'sample_temperature': SAMPLE_T, 'prompt': PROMPT})
-    solve = SOLVE_YESNO if rec.get('gold') in ('yes', 'no') else SOLVE
+    solve = SOLVE_FREE if rec.get('gold') == 'free' else SOLVE_YESNO if rec.get('gold') in ('yes', 'no') else SOLVE
     if solve is SOLVE_YESNO:
         out['config']['solve_prompt'] = 'yes/no'
+    elif solve is SOLVE_FREE:
+        out['config']['solve_prompt'] = 'free'
     steps = [' '.join(s.split()) for s in rec['steps']]
     try:
         with ThreadPoolExecutor(max_workers=inner) as ex:
