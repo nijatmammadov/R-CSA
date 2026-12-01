@@ -75,13 +75,13 @@ chain AUROC ranks wrong against correct chains without a threshold.
 | **Chain AUROC** | | | | |
 | R-CSA (ours) | 0.77 | 0.78 (0.74) | 0.77 (0.75) | 0.78 |
 | Feng (2025) | 0.50 | 0.53 | 0.51 | 0.50 |
-| Verbal confidence | 0.50 | 0.54 | 0.55 | - |
+| Simple Confidence | 0.50 | 0.54 | 0.55 | - |
 | P(TRUE) alone | 0.72 | 0.69 | 0.78 | 0.75 |
 | SelfCheckGPT | 0.91 | 0.88 | 0.89 | - |
 | **Detection F1** | | | | |
 | R-CSA (ours) | 0.46 | 0.69 (0.67) | 0.74 (0.73) | 0.45 |
 | Feng (2025) | 0.29 | 0.60 | 0.68 | 0.29 |
-| Verbal confidence | 0.29 | 0.62 | 0.65 | - |
+| Simple Confidence | 0.29 | 0.62 | 0.65 | - |
 | P(TRUE) alone | 0.39 | 0.66 | 0.74 | - |
 | SelfCheckGPT | 0.62 | 0.80 | 0.84 | - |
 | ProcessBench critic | 0.29 | 0.59 | 0.63 | - |
@@ -122,7 +122,7 @@ StrategyQA steps get P(TRUE) >= 0.999, and Mistral's score on text reduces to P(
 R-CSA locates 68 of 100 injected errors exactly with 27 false alarms on 100 clean chains (P(TRUE)
 alone: 65 and 57). Injected errors are easier to find than natural ones, so these numbers are upper
 bounds. Feng's method on 196 TruthfulQA statements reaches F1 0.68 (0.816 in his paper), with AUROC
-0.61 against 0.67 for verbal confidence.
+0.61 against 0.67 for Simple Confidence.
 
 ## Usage
 
