@@ -139,7 +139,7 @@ def finish(rec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--api', required=True, choices=sorted(pc.APIS))
-    ap.add_argument('--generator', required=True, help='name stored in the records, e.g. Qwen2.5-72B-Instruct')
+    ap.add_argument('--generator', required=True, help='name stored in the records, e.g. Qwen2.5-7B-Instruct')
     ap.add_argument('--model', default=None, help='model id at --api; defaults to pb_common.MODEL_IDS')
     ap.add_argument('--n', type=int, default=40, help='questions, a seeded sample of GSM8K-Platinum')
     ap.add_argument('--seed', type=int, default=42)

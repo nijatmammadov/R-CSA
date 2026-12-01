@@ -19,15 +19,12 @@ APIS = {
 }
 _HF_IDS = {
     'Llama-3.1-8B-Instruct': 'meta-llama/Llama-3.1-8B-Instruct',
-    'Llama-3.1-70B-Instruct': 'meta-llama/Llama-3.1-70B-Instruct',
     'Qwen2.5-7B-Instruct': 'Qwen/Qwen2.5-7B-Instruct',
-    'Qwen2.5-72B-Instruct': 'Qwen/Qwen2.5-72B-Instruct',
     'Mistral-7B-Instruct-v0.3': 'mistralai/Mistral-7B-Instruct-v0.3',
 }
 MODEL_IDS = {
     'nim': {
         'Llama-3.1-8B-Instruct': 'meta/llama-3.1-8b-instruct',
-        'Llama-3.1-70B-Instruct': 'meta/llama-3.1-70b-instruct',
     },
     'ollama': {
         'Llama-3.1-8B-Instruct': 'llama3.1:8b-instruct-fp16',
@@ -35,20 +32,7 @@ MODEL_IDS = {
     },
     'openrouter': {
         'Llama-3.1-8B-Instruct': 'meta-llama/llama-3.1-8b-instruct',
-        'Llama-3.1-70B-Instruct': 'meta-llama/llama-3.1-70b-instruct',
         'Qwen2.5-7B-Instruct': 'qwen/qwen-2.5-7b-instruct',
-        'Qwen2.5-72B-Instruct': 'qwen/qwen-2.5-72b-instruct',
-        'gpt-oss-120b': 'openai/gpt-oss-120b',
-        'Llama-3.3-70B-Instruct': 'meta-llama/llama-3.3-70b-instruct',
-        'GPT-4o-mini': 'openai/gpt-4o-mini',
-        'DeepSeek-V3-0324': 'deepseek/deepseek-chat-v3-0324',
-        'Gemma-3-27B-it': 'google/gemma-3-27b-it',
-        'Qwen3-Next-80B-A3B-Instruct': 'qwen/qwen3-next-80b-a3b-instruct',
-        'Qwen3-30B-A3B-Instruct-2507': 'qwen/qwen3-30b-a3b-instruct-2507',
-        'Qwen3-14B': 'qwen/qwen3-14b',
-        'Gemma-3-12B-it': 'google/gemma-3-12b-it',
-        'Mistral-Small-3.1-24B': 'mistralai/mistral-small-3.1-24b-instruct',
-        'Gemma-4-31B-it': 'google/gemma-4-31b-it',
         'Mistral-Nemo-12B': 'mistralai/mistral-nemo',
     },
     'groq': {
